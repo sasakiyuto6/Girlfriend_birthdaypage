@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuestro aniversario · 15 de diciembre</title>
+  <meta name="description" content="La historia de nosotros, contada en las fechas que importan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="petals" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">15 <span>·</span> 12</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="aniversario.html" aria-current="page">Aniversario</a></li>
+          <li><a href="cumpleanos.html">Cumpleaños</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="carta.html">Carta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow--center">15 de diciembre</span>
+        <h1>Nuestro aniversario</h1>
+        <p class="page-hero__quote">Lo nuestro no empezó con una gran historia, sino con un montón de pequeños días.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="stats" data-anniversary-stats data-reveal>
+          <div class="stat">
+            <span class="stat__num" data-stat="dias">0</span>
+            <span class="stat__label">días juntos</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-stat="meses">0</span>
+            <span class="stat__label">meses de nosotros</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-stat="anos">0</span>
+            <span class="stat__label">años eligiéndonos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" style="padding-top: clamp(2.5rem, 6vw, 4rem);">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Nuestra línea de tiempo</span>
+          <h2>Los momentos que nos trajeron hasta aquí</h2>
+          <p>No están todos, pero sí los que siempre vuelvo a recordar. Los que vienen después los escribimos todavía.</p>
+        </div>
+
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="quote-card" data-reveal>
+          <blockquote>No quiero contar los años, quiero contar las veces que me has hecho sentir que estoy en el lugar correcto.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
+        <a class="back-link" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Volver al inicio
+        </a>
+        <a class="btn btn--primary" href="cumpleanos.html">Ahora sopla las velas</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__date">15 · 12</p>
+      <p>Hecho a mano, con amor y un poco de código.</p>
+      <p class="script">Para ti, siempre.</p>
+      <p>&copy; <span data-year>2026</span></p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

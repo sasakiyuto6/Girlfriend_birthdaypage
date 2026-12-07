@@ -1,0 +1,452 @@
+/* ============================================================
+   15 de diciembre · JavaScript principal
+   Todo el comportamiento de la web vive aquí.
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  var CFG = window.SITE_CONFIG || {};
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function $(selector, context) {
+    return (context || document).querySelector(selector);
+  }
+
+  function $$(selector, context) {
+    return Array.prototype.slice.call((context || document).querySelectorAll(selector));
+  }
+
+  /* ---------- Datos personales ---------- */
+  function initNames() {
+    $$("[data-name]").forEach(function (el) {
+      el.textContent = CFG.nombre || "Amanda";
+    });
+    $$("[data-signature]").forEach(function (el) {
+      el.textContent = CFG.firma || "Con todo mi amor.";
+    });
+    var year = $("[data-year]");
+    if (year) year.textContent = new Date().getFullYear();
+  }
+
+  /* ---------- Navegación móvil ---------- */
+  function initNav() {
+    var toggle = $(".nav-toggle");
+    var nav = $("#primary-nav");
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("nav-open", open);
+    });
+
+    $$("a", nav).forEach(function (link) {
+      link.addEventListener("click", function () {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("nav-open");
+      });
+    });
+  }
+
+  /* ---------- Pétalos flotantes ---------- */
+  function initPetals() {
+    var layer = $(".petals");
+    if (!layer || reduceMotion) return;
+
+    var total = window.innerWidth < 600 ? 8 : 14;
+
+    for (var i = 0; i < total; i++) {
+      var petal = document.createElement("span");
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "%";
+      petal.style.animationDuration = 14 + Math.random() * 14 + "s";
+      petal.style.animationDelay = -Math.random() * 20 + "s";
+      petal.style.width = 8 + Math.random() * 8 + "px";
+      petal.style.height = 8 + Math.random() * 8 + "px";
+      petal.style.opacity = (0.25 + Math.random() * 0.35).toFixed(2);
+      layer.appendChild(petal);
+    }
+  }
+
+  /* ---------- Aparición al hacer scroll ---------- */
+  function initReveal() {
+    var items = $$("[data-reveal]");
+    if (!items.length) return;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (item) { item.classList.add("is-visible"); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    items.forEach(function (item, index) {
+      item.style.setProperty("--delay", Math.min(index, 6) * 90 + "ms");
+      observer.observe(item);
+    });
+  }
+
+  /* ---------- Contador al 15 de diciembre ---------- */
+  function initCountdown() {
+    var root = $("[data-countdown]");
+    if (!root) return;
+
+    var base = new Date(CFG.fechaEspecial);
+    if (isNaN(base.getTime())) return;
+
+    var caption = $("[data-countdown-caption]");
+    var cells = {
+      days: $('[data-unit="days"]', root),
+      hours: $('[data-unit="hours"]', root),
+      minutes: $('[data-unit="minutes"]', root),
+      seconds: $('[data-unit="seconds"]', root)
+    };
+
+    function nextTarget(now) {
+      var target = new Date(now.getFullYear(), base.getMonth(), base.getDate(), 0, 0, 0);
+      var endOfDay = new Date(target.getTime() + 24 * 60 * 60 * 1000);
+      if (now >= endOfDay) {
+        target = new Date(now.getFullYear() + 1, base.getMonth(), base.getDate(), 0, 0, 0);
+        endOfDay = new Date(target.getTime() + 24 * 60 * 60 * 1000);
+      }
+      return { start: target, end: endOfDay };
+    }
+
+    function pad(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function write(key, value) {
+      if (cells[key]) cells[key].textContent = value;
+    }
+
+    function tick() {
+      var now = new Date();
+      var range = nextTarget(now);
+      var remaining = range.start - now;
+      var isToday = now >= range.start && now < range.end;
+
+      if (isToday) {
+        write("days", "00");
+        write("hours", "00");
+        write("minutes", "00");
+        write("seconds", "00");
+        root.classList.add("is-today");
+        if (caption && !caption.dataset.done) {
+          caption.dataset.done = "true";
+          caption.textContent = "Hoy es el día · Feliz cumpleaños y feliz aniversario";
+        }
+        return;
+      }
+
+      var seconds = Math.floor(remaining / 1000);
+      write("days", pad(Math.floor(seconds / 86400)));
+      write("hours", pad(Math.floor((seconds % 86400) / 3600)));
+      write("minutes", pad(Math.floor((seconds % 3600) / 60)));
+      write("seconds", pad(seconds % 60));
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  /* ---------- Estadísticas del aniversario ---------- */
+  function initAnniversaryStats() {
+    var root = $("[data-anniversary-stats]");
+    if (!root) return;
+
+    var start = new Date(CFG.inicioRelacion);
+    if (isNaN(start.getTime())) return;
+
+    var now = new Date();
+    var days = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+    var years = Math.floor(days / 365.25);
+    var months = Math.floor(days / 30.4375);
+
+    var output = {
+      dias: days.toLocaleString("es-ES"),
+      anos: years,
+      meses: months,
+      horas: (days * 24).toLocaleString("es-ES")
+    };
+
+    Object.keys(output).forEach(function (key) {
+      $$('[data-stat="' + key + '"]', root).forEach(function (el) {
+        el.textContent = output[key];
+      });
+    });
+  }
+
+  /* ---------- Línea de tiempo ---------- */
+  function initTimeline() {
+    var list = $("#timeline");
+    if (!list || !Array.isArray(CFG.historia)) return;
+
+    CFG.historia.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "timeline__item";
+      li.setAttribute("data-reveal", "");
+
+      var date = document.createElement("span");
+      date.className = "timeline__date";
+      date.textContent = item.fecha || "";
+
+      var title = document.createElement("h3");
+      title.className = "timeline__title";
+      title.textContent = item.titulo || "";
+
+      var card = document.createElement("div");
+      card.className = "timeline__card";
+      var text = document.createElement("p");
+      text.textContent = item.texto || "";
+      card.appendChild(text);
+
+      li.appendChild(date);
+      li.appendChild(title);
+      li.appendChild(card);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- Galería y lightbox ---------- */
+  function initGallery() {
+    var grid = $("#gallery-grid");
+    if (!grid) return;
+
+    var items = Array.isArray(CFG.galeria) ? CFG.galeria : [];
+    if (!items.length) return;
+
+    items.forEach(function (item, index) {
+      var figure = document.createElement("figure");
+      figure.className = "gallery-item";
+      figure.setAttribute("tabindex", "0");
+      figure.setAttribute("role", "button");
+      figure.setAttribute("aria-label", "Ampliar foto: " + (item.titulo || "recuerdo"));
+
+      var img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.titulo || "Recuerdo";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", function () {
+        figure.classList.add("is-missing");
+        img.remove();
+      });
+
+      var caption = document.createElement("figcaption");
+      var strong = document.createElement("strong");
+      strong.textContent = item.titulo || "";
+      var span = document.createElement("span");
+      span.textContent = item.nota || "";
+      caption.appendChild(strong);
+      caption.appendChild(span);
+
+      figure.appendChild(img);
+      figure.appendChild(caption);
+
+      function open() { openLightbox(index); }
+      figure.addEventListener("click", open);
+      figure.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open();
+        }
+      });
+
+      grid.appendChild(figure);
+    });
+
+    initLightbox(items);
+  }
+
+  function initLightbox(items) {
+    var dialog = $("#lightbox");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+
+    var image = $(".lightbox__img", dialog);
+    var caption = $(".lightbox__caption", dialog);
+    var current = 0;
+
+    function render(index) {
+      current = (index + items.length) % items.length;
+      var item = items[current];
+      image.src = item.src;
+      image.alt = item.titulo || "Recuerdo";
+      caption.textContent = (item.titulo || "Recuerdo") +
+        (item.nota ? " · " + item.nota : "") +
+        "  (" + (current + 1) + "/" + items.length + ")";
+    }
+
+    window.openLightbox = function (index) {
+      render(index);
+      dialog.showModal();
+    };
+
+    $("[data-lightbox-prev]", dialog).addEventListener("click", function () { render(current - 1); });
+    $("[data-lightbox-next]", dialog).addEventListener("click", function () { render(current + 1); });
+    $("[data-lightbox-close]", dialog).addEventListener("click", function () { dialog.close(); });
+
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") render(current - 1);
+      if (event.key === "ArrowRight") render(current + 1);
+    });
+
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  /* ---------- Cumpleaños: velas y confeti ---------- */
+  function burstConfetti(total) {
+    if (reduceMotion) return;
+    var layer = $(".confetti-layer");
+    if (!layer) return;
+
+    var colors = ["#c97b84", "#e8b4b8", "#d9b26f", "#6f333c", "#f6e7d8", "#f3d9d5"];
+
+    for (var i = 0; i < total; i++) {
+      var piece = document.createElement("i");
+      piece.style.left = Math.random() * 100 + "%";
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDuration = 2.6 + Math.random() * 2.2 + "s";
+      piece.style.animationDelay = Math.random() * 0.9 + "s";
+      piece.style.width = 6 + Math.random() * 6 + "px";
+      piece.style.height = 10 + Math.random() * 10 + "px";
+      piece.style.setProperty("--drift", (Math.random() * 160 - 80).toFixed(0) + "px");
+      layer.appendChild(piece);
+
+      (function (node) {
+        window.setTimeout(function () { node.remove(); }, 6000);
+      })(piece);
+    }
+  }
+
+  function initBirthday() {
+    var cake = $("[data-cake]");
+    var button = $("[data-blow]");
+    var message = $("[data-birthday-message]");
+    if (!cake || !button) return;
+
+    button.addEventListener("click", function () {
+      cake.classList.add("is-blown");
+      burstConfetti(110);
+
+      if (message) message.classList.add("is-visible");
+
+      $$(".candle", cake).forEach(function (candle, index) {
+        window.setTimeout(function () {
+          candle.style.transform = "translateY(2px)";
+        }, index * 90);
+      });
+
+      button.textContent = "¡Deseo pedido!";
+      button.disabled = true;
+      button.classList.add("is-done");
+
+      var heading = $("[data-birthday-heading]");
+      if (heading) heading.focus({ preventScroll: true });
+    });
+
+    if (message) message.setAttribute("aria-live", "polite");
+  }
+
+  /* ---------- Regalos ---------- */
+  function initGifts() {
+    var grid = $("#gift-grid");
+    if (!grid || !Array.isArray(CFG.regalos)) return;
+
+    CFG.regalos.forEach(function (gift) {
+      var card = document.createElement("article");
+      card.className = "gift";
+
+      var tag = document.createElement("span");
+      tag.className = "gift__tag";
+      tag.textContent = "Para ti";
+
+      var title = document.createElement("h3");
+      title.className = "gift__title";
+      title.textContent = gift.titulo || "";
+
+      var reveal = document.createElement("div");
+      reveal.className = "gift__reveal";
+      var inner = document.createElement("div");
+      var text = document.createElement("p");
+      text.textContent = gift.texto || "";
+      inner.appendChild(text);
+      reveal.appendChild(inner);
+
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "gift__toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.innerHTML = '<span>Abrir</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+      toggle.addEventListener("click", function () {
+        var open = card.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.querySelector("span").textContent = open ? "Cerrar" : "Abrir";
+      });
+
+      card.appendChild(tag);
+      card.appendChild(title);
+      card.appendChild(reveal);
+      card.appendChild(toggle);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- Carta ---------- */
+  function initLetter() {
+    var envelope = $("[data-envelope]");
+    var letter = $("#letter");
+    if (!envelope || !letter) return;
+
+    var body = $("#letter-body");
+    if (body && Array.isArray(CFG.carta)) {
+      CFG.carta.forEach(function (paragraph) {
+        var p = document.createElement("p");
+        p.textContent = paragraph;
+        body.appendChild(p);
+      });
+    }
+
+    var signature = $("[data-letter-signature]");
+    if (signature) signature.textContent = CFG.firma || "Con amor.";
+
+    envelope.addEventListener("click", function () {
+      if (envelope.classList.contains("is-open")) return;
+      envelope.classList.add("is-open");
+      envelope.setAttribute("aria-expanded", "true");
+      var hint = $(".envelope__hint", envelope);
+      if (hint) hint.textContent = "Abriendo…";
+
+      window.setTimeout(function () {
+        letter.classList.add("is-open");
+        letter.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }, reduceMotion ? 0 : 550);
+    });
+  }
+
+  /* ---------- Arranque ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    initNames();
+    initNav();
+    initPetals();
+    initReveal();
+    initCountdown();
+    initAnniversaryStats();
+    initTimeline();
+    initGallery();
+    initBirthday();
+    initGifts();
+    initLetter();
+  });
+})();

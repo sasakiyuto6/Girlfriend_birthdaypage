@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz cumpleaños · 15 de diciembre</title>
+  <meta name="description" content="Una tarta, unas velas y tres regalos que no se envuelven con papel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="petals" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">15 <span>·</span> 12</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="aniversario.html">Aniversario</a></li>
+          <li><a href="cumpleanos.html" aria-current="page">Cumpleaños</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="carta.html">Carta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow--center">Hoy es tu día</span>
+        <h1 tabindex="-1" data-birthday-heading>Feliz cumpleaños, <span data-name>Amanda</span></h1>
+        <p>Pide un deseo, cierra los ojos un segundo y sopla. Yo me encargo del resto.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container cake-layout">
+        <div class="cake-frame" data-reveal>
+          <img src="images/pastel.jpg" alt="Tarta de cumpleaños con velas encendidas" width="880" height="1184">
+        </div>
+
+        <div class="cake" data-cake data-reveal>
+          <span class="eyebrow">Un deseo, tres velas</span>
+          <h2>Hazlo con calma</h2>
+          <p class="lede">No hay prisa. Piensa bien lo que quieres pedir, que este año me toca a mí ayudarte a conseguirlo.</p>
+
+          <div class="candles" aria-hidden="true">
+            <div class="candle"></div>
+            <div class="candle"></div>
+            <div class="candle"></div>
+          </div>
+
+          <button class="btn btn--primary" type="button" data-blow>Soplar las velas</button>
+
+          <div class="birthday-message" data-birthday-message>
+            <div>
+              <p>Deseo pedido. Que este año te traiga todo lo que mereces y un poquito más. Feliz cumpleaños, y gracias por dejarme celebrarlo contigo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Tres regalos</span>
+          <h2>Sin papel de regalo</h2>
+          <p>Estos no se pueden envolver, así que los dejo aquí escritos. Ábrelos cuando quieras.</p>
+        </div>
+
+        <div class="gift-grid" id="gift-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom: 2rem;">
+      <div class="container" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
+        <a class="back-link" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Volver al inicio
+        </a>
+        <a class="btn btn--ghost" href="carta.html">Leer la carta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__date">15 · 12</p>
+      <p>Hecho a mano, con amor y un poco de código.</p>
+      <p class="script">Para ti, siempre.</p>
+      <p>&copy; <span data-year>2026</span></p>
+    </div>
+  </footer>
+
+  <div class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
