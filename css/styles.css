@@ -1339,3 +1339,20 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .petals { display: none; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* ---------- 18. Cifras ---------- */
+:root {
+  /* Cormorant (sin "Garamond") dibuja el 1 con banderita; en Cormorant
+     Garamond parece una "I", así que los números usan esta familia. */
+  --serif-num: "Cormorant", "Cormorant Garamond", Georgia, serif;
+}
+
+.brand,
+.hero__date,
+.door__index,
+.stat__num,
+.countdown__num,
+.lightbox__caption,
+.site-footer__date {
+  font-family: var(--serif-num);
+}

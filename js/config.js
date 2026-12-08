@@ -12,8 +12,8 @@ window.SITE_CONFIG = {
   /* El día especial: 15 de diciembre a las 00:00 */
   fechaEspecial: "2026-12-15T00:00:00",
 
-  /* Desde cuándo están juntos (para el contador de días) */
-  inicioRelacion: "2022-12-15",
+  /* Desde cuándo están juntos (para el contador de días): 15 de junio de 2025 */
+  inicioRelacion: "2025-06-15",
 
   /* Firma de la carta */
   firma: "Tuyo, siempre.",
@@ -21,7 +21,7 @@ window.SITE_CONFIG = {
   /* Línea de tiempo de la página "Aniversario" */
   historia: [
     {
-      fecha: "15 de diciembre de 2022",
+      fecha: "15 de junio de 2025",
       titulo: "El día en que empezó todo",
       texto:
         "No sé si fue tu risa, tu forma de mirar o la casualidad, pero desde ese día todo tuvo otro color. Empezamos sin saber todo lo que íbamos a construir."
@@ -45,10 +45,10 @@ window.SITE_CONFIG = {
         "No todo ha sido perfecto, y aun así aquí seguimos. Aprendimos que quererse también es quedarse, escuchar y volver a intentarlo."
     },
     {
-      fecha: "15 de diciembre de hoy",
-      titulo: "Un año más, y los que vengan",
+      fecha: "15 de junio de 2026",
+      titulo: "Un año, y los que vengan",
       texto:
-        "Hoy celebramos tu cumpleaños y nuestro aniversario en la misma fecha. Dos motivos para recordarte que te elijo, otra vez y siempre."
+        "Nuestro primer año como nosotros. El aniversario tiene su propia fecha, en junio, y desde entonces no hemos parado de sumar días. Sigo con las mismas ganas de recordarte que te elijo, otra vez y siempre."
     }
   ],
 
@@ -110,9 +110,9 @@ window.SITE_CONFIG = {
   /* Carta de la página "Carta" */
   carta: [
     "Si estás leyendo esto, es porque o soy muy valiente, o porque no encontraba mejor forma de decirte todo lo que me pasa contigo.",
-    "Hay personas que llegan a tu vida y la ordenan sin hacer ruido. Tú eres una de ellas. Llegaste un 15 de diciembre y, sin darte cuenta, te quedaste con todos mis días.",
-    "Hoy no solo se cumplen años de nosotros: también es tu cumpleaños. Me gusta que compartas la fecha con nuestra historia, como si el calendario hubiera querido que todo lo bonito nos pasara el mismo día.",
+    "Hay personas que llegan a tu vida y la ordenan sin hacer ruido. Tú eres una de ellas. Llegaste un 15 de junio de 2025 y, sin darte cuenta, te quedaste con todos mis días.",
+    "Hoy es tu cumpleaños, y aunque el aniversario lo celebremos en junio, me gusta que el calendario nos haya dado dos fechas para lo mismo: recordarte que eres lo mejor que me ha pasado.",
     "Ojalá este año te devuelva todo lo bueno que repartes: tu paciencia, tu risa, las veces que me cuidas sin pedir nada. Y ojalá yo sepa estar a la altura.",
-    "Gracias por elegirme en los días fáciles y en los que no lo son tanto. Feliz cumpleaños, mi amor. Feliz aniversario."
+    "Gracias por elegirme en los días fáciles y en los que no lo son tanto. Feliz cumpleaños, mi amor. Y feliz nosotros."
   ]
 };

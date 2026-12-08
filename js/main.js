@@ -142,7 +142,7 @@
         root.classList.add("is-today");
         if (caption && !caption.dataset.done) {
           caption.dataset.done = "true";
-          caption.textContent = "Hoy es el día · Feliz cumpleaños y feliz aniversario";
+          caption.textContent = "Hoy es el día · Feliz cumpleaños";
         }
         return;
       }
