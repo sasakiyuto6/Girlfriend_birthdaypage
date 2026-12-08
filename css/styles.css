@@ -26,6 +26,9 @@
   --radius: 22px;
   --radius-sm: 14px;
   --header-h: 74px;
+
+  /* El diseño es claro: evita que el navegador lo oscurezca solo en el móvil */
+  color-scheme: light;
 }
 
 /* ---------- 2. Reset y base ---------- */
@@ -1170,12 +1173,17 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   max-width: 720px;
   margin: 1.5rem auto 0;
   padding: clamp(2rem, 5vw, 3.4rem);
-  background:
-    repeating-linear-gradient(180deg, transparent 0 33px, rgba(111, 51, 60, 0.06) 33px 34px),
-    var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
+  /* Papel: color crema cálido + grano de fibra + borde envejecido */
+  background-color: #fdf4e3;
+  background-image:
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.07'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 85% at 18% 0%, #fffdf6, #f9eeda 52%, #f2e1c8 100%);
+  border: 1px solid rgba(158, 126, 82, 0.42);
+  border-radius: 10px;
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 6px rgba(255, 253, 246, 0.5),
+    inset 0 0 60px rgba(158, 126, 82, 0.14);
   font-family: var(--script);
   font-size: 1.38rem;
   line-height: 1.75;
@@ -1189,7 +1197,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   to { opacity: 1; transform: translateY(0); }
 }
 
-.letter p:first-of-type::first-letter {
+.letter #letter-body p:first-of-type::first-letter {
   font-family: var(--serif);
   float: left;
   font-size: 3.6rem;
@@ -1312,7 +1320,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .gift { padding: 1.35rem; }
   .gift__toggle { min-height: 44px; }
   .letter { font-size: 1.18rem; padding: 1.6rem 1.2rem; }
-  .letter p:first-of-type::first-letter { font-size: 2.9rem; }
+  .letter #letter-body p:first-of-type::first-letter { font-size: 2.9rem; }
   .envelope-stage { padding: 1rem 0 2.8rem; }
   .envelope__hint { font-size: 0.6rem; }
   .gallery-grid { grid-template-columns: 1fr; }
