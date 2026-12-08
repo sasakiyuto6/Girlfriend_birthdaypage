@@ -711,18 +711,19 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 
 .cake-frame {
   position: relative;
-  border-radius: 220px 220px 26px 26px;
-  overflow: hidden;
-  border: 8px solid var(--paper);
-  box-shadow: var(--shadow);
-  background: var(--blush-soft);
+  aspect-ratio: 1 / 1;
+  /* Corazón usado como máscara de la foto */
+  --heart: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C50 92 6 66 6 36.5C6 21.5 17.5 10 32.5 10C40.5 10 47 14.2 50 20.3C53 14.2 59.5 10 67.5 10C82.5 10 94 21.5 94 36.5C94 66 50 92 50 92Z' fill='black'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 26px 38px rgba(111, 51, 60, 0.28));
 }
 
 .cake-frame img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  -webkit-mask: var(--heart) center / 100% 100% no-repeat;
+  mask: var(--heart) center / 100% 100% no-repeat;
 }
 
 .candles {
@@ -1240,7 +1241,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 @media (max-width: 900px) {
   .cake-layout { grid-template-columns: 1fr; gap: 2rem; }
   .cake-frame { max-width: 420px; margin-inline: auto; }
-  .cake-frame img { aspect-ratio: 4 / 5; }
+  .cake-frame img { aspect-ratio: 1 / 1; }
   .cake { text-align: center; }
   .cake .eyebrow { justify-content: center; }
   .cake .lede { margin-inline: auto; }
@@ -1305,7 +1306,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   }
   .countdown__cell { min-width: 0; padding: 0.85rem 0.5rem 0.7rem; }
   .page-hero { padding-top: 2.6rem; }
-  .cake-frame { max-width: 100%; border-width: 6px; }
+  .cake-frame { max-width: 100%; }
   .candles { gap: 1.5rem; height: 88px; }
   .cake .btn { width: 100%; }
   .gift { padding: 1.35rem; }
