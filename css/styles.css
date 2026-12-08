@@ -29,6 +29,9 @@
 
   /* El diseño es claro: evita que el navegador lo oscurezca solo en el móvil */
   color-scheme: light;
+
+  /* Grano de fibra de papel, reutilizable */
+  --paper-grain: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.16'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* ---------- 2. Reset y base ---------- */
@@ -835,13 +838,26 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   display: flex;
   flex-direction: column;
   padding: 1.8rem;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  /* Tarjeta de papel: mismo grano y tono crema que la carta */
+  background-color: #fdf4e3;
+  background-image:
+    var(--paper-grain),
+    radial-gradient(130% 95% at 18% 0%, #fffdf6, #f9eeda 55%, #f2e1c8 100%);
+  border: 1px solid rgba(158, 126, 82, 0.32);
   border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 253, 246, 0.5),
+    inset 0 0 40px rgba(158, 126, 82, 0.1);
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-.gift:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); }
+.gift:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 0 0 5px rgba(255, 253, 246, 0.5),
+    inset 0 0 40px rgba(158, 126, 82, 0.1);
+}
 
 .gift.is-open { border-color: rgba(201, 123, 132, 0.55); }
 
@@ -1176,7 +1192,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   /* Papel: color crema cálido + grano de fibra + borde envejecido */
   background-color: #fdf4e3;
   background-image:
-    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.07'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--paper-grain),
     radial-gradient(120% 85% at 18% 0%, #fffdf6, #f9eeda 52%, #f2e1c8 100%);
   border: 1px solid rgba(158, 126, 82, 0.42);
   border-radius: 10px;
