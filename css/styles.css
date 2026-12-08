@@ -1316,7 +1316,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .page-hero { padding-top: 2.6rem; }
   .cake-frame { max-width: 100%; }
   .candles { gap: 1.5rem; height: 88px; }
-  .cake .btn { width: 100%; }
+  .cake .btn { width: 100%; max-width: 260px; margin-inline: auto; }
   .gift { padding: 1.35rem; }
   .gift__toggle { min-height: 44px; }
   .letter { font-size: 1.18rem; padding: 1.6rem 1.2rem; }
@@ -1333,7 +1333,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .stats { grid-template-columns: 1fr; gap: 0.75rem; }
   .timeline { padding-left: 1.8rem; }
   .timeline__item::before { left: -1.6rem; }
-  .hero__actions .btn { width: 100%; }
+  .hero__actions .btn { width: 100%; max-width: 260px; margin-inline: auto; }
   .site-footer { margin-top: 2.6rem; }
 }
 
