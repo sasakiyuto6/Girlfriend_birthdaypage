@@ -67,7 +67,7 @@ window.SITE_CONFIG = {
     {
       titulo: "Un plan",
       texto:
-        "Una escapada, una tarta a medianoche y todas las fechas que nos faltan por inventar. Elige tú el destino."
+        "Una escapada, hamburguesas y leche condensada con pan a media noche. No lo sé solo piénsalo xd"
     }
   ],
 
