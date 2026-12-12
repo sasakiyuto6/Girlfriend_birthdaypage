@@ -76,7 +76,7 @@ window.SITE_CONFIG = {
      Si una imagen no existe, la página muestra un marco bonito con el texto. */
   galeria: [
     {
-      src: "images/galeria-1.jpg",
+      src: "images/hamburguesas.jpg",
       titulo: "Nuestras tardes de hamburguesas",
       nota: "Las conversaciones que no queremos que terminen"
     },
