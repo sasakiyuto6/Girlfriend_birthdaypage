@@ -77,7 +77,7 @@ window.SITE_CONFIG = {
   galeria: [
     {
       src: "images/galeria-1.jpg",
-      titulo: "Nuestras tardes de café",
+      titulo: "Nuestras tardes de hamburguesas",
       nota: "Las conversaciones que no queremos que terminen"
     },
     {
