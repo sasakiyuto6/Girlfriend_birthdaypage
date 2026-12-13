@@ -86,7 +86,7 @@ window.SITE_CONFIG = {
       nota: "El cielo se puso de tu color favorito"
     },
     {
-      src: "images/galeria-3.jpg",
+      src: "images/flores.jpg",
       titulo: "Flores sin motivo",
       nota: "Porque contigo cualquier martes es especial"
     }
