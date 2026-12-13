@@ -484,7 +484,6 @@
     initNames();
     initNav();
     initPetals();
-    initReveal();
     initCountdown();
     initAnniversaryStats();
     initCollage();
@@ -493,5 +492,7 @@
     initBirthday();
     initGifts();
     initLetter();
+    /* Va al final: así también anima lo que crean las funciones anteriores */
+    initReveal();
   });
 })();
