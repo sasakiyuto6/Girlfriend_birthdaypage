@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   inicioRelacion: "2025-06-15",
 
   /* Canción de la portada (deja el archivo en la carpeta musica/) */
-  cancion: "musica/nuestra-cancion.mp3",
+  cancion: "musica/I Really Want to Stay at Your House",
 
   /* Firma de la carta */
   firma: "Tuyo, siempre.",

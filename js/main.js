@@ -193,7 +193,7 @@
 
     var label = $("[data-music-label]", root);
     var audio = document.createElement("audio");
-    audio.src = CFG.cancion;
+    audio.src = encodeURI(CFG.cancion);
     audio.loop = true;
     audio.preload = "metadata";
     root.appendChild(audio);
