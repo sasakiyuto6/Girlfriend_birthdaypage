@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
       fecha: "Las tardes de siempre",
       titulo: "Lo cotidiano contigo",
       texto:
-        "Las películas repetidas, las conversaciones a las dos de la mañana. Los días normales se volvieron mis favoritos."
+        "Las películas repetidas, las conversaciones a cualquier hora. Los días normales se volvieron mis favoritos."
     },
     {
       fecha: "Los días difíciles",
