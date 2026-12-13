@@ -27,16 +27,10 @@ window.SITE_CONFIG = {
         "No sé si fue tu risa, tu forma de mirar o la casualidad, pero desde ese día todo tuvo otro color. Empezamos sin saber todo lo que íbamos a construir."
     },
     {
-      fecha: "Nuestro primer viaje",
-      titulo: "Perdidos y felices",
-      texto:
-        "Una maleta a medias, un mapa que no usamos y un montón de fotos que todavía guardo. Descubrí que contigo cualquier lugar se siente como casa."
-    },
-    {
       fecha: "Las tardes de siempre",
       titulo: "Lo cotidiano contigo",
       texto:
-        "Las películas repetidas, el café que siempre pides igual, las conversaciones a las dos de la mañana. Los días normales se volvieron mis favoritos."
+        "Las películas repetidas, las conversaciones a las dos de la mañana. Los días normales se volvieron mis favoritos."
     },
     {
       fecha: "Los días difíciles",
