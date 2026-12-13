@@ -89,21 +89,6 @@ window.SITE_CONFIG = {
       src: "images/galeria-3.jpg",
       titulo: "Flores sin motivo",
       nota: "Porque contigo cualquier martes es especial"
-    },
-    {
-      src: "images/galeria-4.jpg",
-      titulo: "Luces de ciudad",
-      nota: "Caminando sin rumbo, hablando de todo"
-    },
-    {
-      src: "images/galeria-5.jpg",
-      titulo: "Nuestro picnic",
-      nota: "Fresas, sol y ninguna prisa"
-    },
-    {
-      src: "images/galeria-6.jpg",
-      titulo: "Cartas que guardo",
-      nota: "Cada una con un pedacito de mí"
     }
   ],
 
