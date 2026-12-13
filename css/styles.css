@@ -1342,6 +1342,79 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   color: var(--wine);
 }
 
+/* ---------- Música de la portada ---------- */
+.music {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+}
+
+.music[hidden] { display: none; }
+
+.music__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wine);
+  background: rgba(255, 250, 246, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.music__btn:hover {
+  background: var(--paper);
+  border-color: rgba(201, 123, 132, 0.45);
+  transform: translateY(-1px);
+}
+
+.music__icon { flex: none; color: var(--rose-deep); }
+
+.music__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.music__bars i {
+  width: 2px;
+  height: 4px;
+  background: var(--rose-deep);
+  border-radius: 1px;
+  opacity: 0.45;
+}
+
+.music.is-playing .music__bars i {
+  opacity: 1;
+  animation: music-bar 0.9s ease-in-out infinite;
+}
+
+.music.is-playing .music__bars i:nth-child(2) { animation-delay: 0.15s; }
+.music.is-playing .music__bars i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes music-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+.letter__date {
+  margin: 0.4rem 0 0;
+  text-align: right;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 /* ---------- 15. Pie ---------- */
 .site-footer {
   margin-top: clamp(3rem, 8vw, 6rem);
@@ -1427,7 +1500,14 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
   .polaroid--offset { margin-top: 1.6rem; }
-  .collage__note { width: min(13rem, 62%); font-size: 1.15rem; }
+  .collage__note {
+    position: static;
+    order: 2;
+    grid-column: 1 / -1;
+    width: min(13rem, 62%);
+    margin: 0.6rem 0 0 auto;
+    font-size: 1.15rem;
+  }
   .collage__marker {
     position: static;
     grid-column: 1 / -1;

@@ -15,8 +15,14 @@ window.SITE_CONFIG = {
   /* Desde cuándo están juntos (para el contador de días): 15 de junio de 2025 */
   inicioRelacion: "2025-06-15",
 
+  /* Canción de la portada (deja el archivo en la carpeta musica/) */
+  cancion: "musica/nuestra-cancion.mp3",
+
   /* Firma de la carta */
   firma: "Tuyo, siempre.",
+
+  /* Fecha que aparece al final de la carta */
+  fechaCarta: "15 de diciembre de 2026",
 
   /* Línea de tiempo de la página "Aniversario" */
   historia: [

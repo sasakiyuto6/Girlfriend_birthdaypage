@@ -185,6 +185,47 @@
     });
   }
 
+  /* ---------- Música de la portada ---------- */
+  function initMusic() {
+    var root = $("[data-music]");
+    var toggle = $("[data-music-toggle]", root || document);
+    if (!root || !toggle || !CFG.cancion) return;
+
+    var label = $("[data-music-label]", root);
+    var audio = document.createElement("audio");
+    audio.src = CFG.cancion;
+    audio.loop = true;
+    audio.preload = "metadata";
+    root.appendChild(audio);
+
+    /* Si el archivo no existe, el botón no se muestra */
+    audio.addEventListener("error", function () {
+      root.hidden = true;
+    });
+    audio.addEventListener("loadedmetadata", function () {
+      root.hidden = false;
+    });
+
+    function paint(playing) {
+      root.classList.toggle("is-playing", playing);
+      toggle.setAttribute("aria-pressed", String(playing));
+      toggle.setAttribute("aria-label", playing ? "Pausar la canción" : "Poner la canción");
+      if (label) label.textContent = playing ? "Pausar la canción" : "Pon nuestra canción";
+    }
+
+    audio.addEventListener("play", function () { paint(true); });
+    audio.addEventListener("pause", function () { paint(false); });
+
+    toggle.addEventListener("click", function () {
+      if (audio.paused) {
+        var attempt = audio.play();
+        if (attempt && attempt.catch) attempt.catch(function () { paint(false); });
+      } else {
+        audio.pause();
+      }
+    });
+  }
+
   /* ---------- Collage de fotos del aniversario ---------- */
   function initCollage() {
     var wall = $("[data-collage]");
@@ -465,6 +506,9 @@
     var signature = $("[data-letter-signature]");
     if (signature) signature.textContent = CFG.firma || "Con amor.";
 
+    var date = $("[data-letter-date]");
+    if (date && CFG.fechaCarta) date.textContent = CFG.fechaCarta;
+
     envelope.addEventListener("click", function () {
       if (envelope.classList.contains("is-open")) return;
       envelope.classList.add("is-open");
@@ -485,6 +529,7 @@
     initNav();
     initPetals();
     initCountdown();
+    initMusic();
     initAnniversaryStats();
     initCollage();
     initTimeline();
