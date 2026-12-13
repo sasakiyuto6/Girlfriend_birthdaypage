@@ -78,7 +78,7 @@ window.SITE_CONFIG = {
     {
       src: "images/hamburguesas.jpg",
       titulo: "Nuestras tardes de hamburguesas",
-      nota: "Las conversaciones que no queremos que terminen"
+      nota: "Hamburguesas y tardes que no queremos que acaben"
     },
     {
       src: "images/galeria-2.jpg",
