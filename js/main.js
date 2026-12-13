@@ -185,6 +185,40 @@
     });
   }
 
+  /* ---------- Modo oscuro / claro ---------- */
+  function initTheme() {
+    var root = document.documentElement;
+    var header = $(".site-header__inner");
+    if (!header) return;
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "theme-toggle";
+    button.innerHTML =
+      '<svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a7.6 7.6 0 1 0 10.2 10.2z"/></svg>' +
+      '<svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>';
+
+    var brand = $(".brand", header);
+    if (brand && brand.nextSibling) header.insertBefore(button, brand.nextSibling);
+    else header.insertBefore(button, header.firstChild);
+
+    function paint() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+      button.setAttribute("title", dark ? "Modo claro" : "Modo oscuro");
+    }
+
+    button.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("tema", next); } catch (e) {}
+      paint();
+    });
+
+    paint();
+  }
+
   /* ---------- Música de la portada ---------- */
   function initMusic() {
     var root = $("[data-music]");
@@ -527,6 +561,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initNames();
     initNav();
+    initTheme();
     initPetals();
     initCountdown();
     initMusic();
