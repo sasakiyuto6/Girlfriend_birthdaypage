@@ -185,6 +185,41 @@
     });
   }
 
+  /* ---------- Collage de fotos del aniversario ---------- */
+  function initCollage() {
+    var wall = $("[data-collage]");
+    if (!wall || !Array.isArray(CFG.aniversarioFotos)) return;
+
+    CFG.aniversarioFotos.forEach(function (item, index) {
+      var figure = document.createElement("figure");
+      figure.className = "polaroid";
+
+      var frame = document.createElement("div");
+      frame.className = "polaroid__photo";
+
+      var img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.nota || "Recuerdo " + (index + 1);
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", function () {
+        figure.classList.add("is-missing");
+        img.remove();
+      });
+      frame.appendChild(img);
+
+      figure.appendChild(frame);
+
+      if (item.nota) {
+        var caption = document.createElement("figcaption");
+        caption.textContent = item.nota;
+        figure.appendChild(caption);
+      }
+
+      wall.appendChild(figure);
+    });
+  }
+
   /* ---------- Línea de tiempo ---------- */
   function initTimeline() {
     var list = $("#timeline");
@@ -443,6 +478,7 @@
     initReveal();
     initCountdown();
     initAnniversaryStats();
+    initCollage();
     initTimeline();
     initGallery();
     initBirthday();

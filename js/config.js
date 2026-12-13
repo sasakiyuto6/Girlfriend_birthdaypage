@@ -52,6 +52,18 @@ window.SITE_CONFIG = {
     }
   ],
 
+  /* Collage de fotos de la página "Aniversario".
+     Deja la foto en la carpeta images/ con el mismo nombre (aniversario-1.jpg, etc.).
+     Sale en el orden de esta lista; "nota" es el texto a mano bajo la foto (opcional). */
+  aniversarioFotos: [
+    { src: "images/aniversario-1.jpg", nota: "" },
+    { src: "images/aniversario-2.jpg", nota: "" },
+    { src: "images/aniversario-3.jpg", nota: "" },
+    { src: "images/aniversario-4.jpg", nota: "" },
+    { src: "images/aniversario-5.jpg", nota: "" },
+    { src: "images/aniversario-6.jpg", nota: "" }
+  ],
+
   /* Regalos simbólicos de la página "Cumpleaños" */
   regalos: [
     {

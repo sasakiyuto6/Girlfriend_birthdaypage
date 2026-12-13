@@ -588,7 +588,136 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 .back-link svg { transition: transform 0.3s ease; }
 .back-link:hover svg { transform: translateX(-4px); }
 
-/* ---------- 11. Aniversario: línea de tiempo ---------- */
+/* ---------- 11. Aniversario: collage de fotos ---------- */
+.collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2.2vw, 1.6rem);
+  align-items: start;
+  max-width: 820px;
+  margin: clamp(2rem, 5vw, 3rem) auto clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(0.4rem, 2vw, 1.4rem) clamp(2.4rem, 5vw, 3.4rem);
+}
+
+.collage figure:nth-of-type(1) { --tilt: -3deg; }
+.collage figure:nth-of-type(2) { --tilt: 2.5deg; margin-top: 1.8rem; }
+.collage figure:nth-of-type(3) { --tilt: -2deg; margin-top: 0.6rem; }
+.collage figure:nth-of-type(4) { --tilt: 2deg; margin-top: -0.6rem; }
+.collage figure:nth-of-type(5) { --tilt: -2.5deg; margin-top: 1rem; }
+.collage figure:nth-of-type(6) { --tilt: 3deg; margin-top: -0.2rem; }
+
+.polaroid {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 2.6rem;
+  background: linear-gradient(180deg, #fffdfa, #faf1e7);
+  border-radius: 2px;
+  box-shadow:
+    0 22px 34px -24px rgba(60, 30, 25, 0.6),
+    0 0 0 1px rgba(111, 51, 60, 0.06);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 30px 46px -22px rgba(60, 30, 25, 0.55);
+  z-index: 2;
+}
+
+.polaroid__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #ece0d5;
+}
+
+.polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid.is-missing .polaroid__photo::after {
+  content: "Foto pendiente";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--script);
+  font-size: 1.15rem;
+  color: var(--muted);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.45) 0 10px, transparent 10px 20px),
+    #ecdfd2;
+}
+
+.polaroid figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.55rem;
+  font-family: var(--script);
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+  padding-inline: 0.6rem;
+}
+
+/* Cinta adhesiva */
+.collage figure:nth-of-type(1)::before,
+.collage figure:nth-of-type(4)::before,
+.collage figure:nth-of-type(6)::before {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 4.8rem;
+  height: 1.6rem;
+  transform: translateX(-50%) rotate(-6deg);
+  background: rgba(243, 217, 213, 0.78);
+  border-left: 1px dashed rgba(255, 255, 255, 0.7);
+  border-right: 1px dashed rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 6px rgba(111, 51, 60, 0.14);
+  z-index: 1;
+}
+
+.collage__marker {
+  position: absolute;
+  left: clamp(0rem, 1.5vw, 1rem);
+  bottom: clamp(0.4rem, 1.5vw, 1rem);
+  font-family: var(--script);
+  font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+  line-height: 0.9;
+  color: #dd6226;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.collage__note {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(15rem, 46%);
+  z-index: 3;
+  margin: 0;
+  padding: 1.2rem 1.1rem 1.4rem;
+  font-family: var(--script);
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: #6b4a2b;
+  transform: rotate(2.5deg);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 1.55rem, rgba(111, 51, 60, 0.14) 1.55rem calc(1.55rem + 1px)),
+    #f9edc8;
+  box-shadow: 0 14px 24px -18px rgba(60, 30, 25, 0.6);
+}
+
+/* ---------- 11b. Aniversario: línea de tiempo ---------- */
 .timeline {
   position: relative;
   list-style: none;
@@ -1303,6 +1432,23 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .countdown__cell { min-width: 72px; padding: 0.85rem 0.6rem 0.7rem; }
   .countdown { gap: 0.5rem; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .collage figure:nth-of-type(1),
+  .collage figure:nth-of-type(2),
+  .collage figure:nth-of-type(3),
+  .collage figure:nth-of-type(4),
+  .collage figure:nth-of-type(5),
+  .collage figure:nth-of-type(6) { margin-top: 0; }
+  .collage figure:nth-of-type(even) { margin-top: 1.6rem; }
+  .collage__note { width: min(13rem, 62%); font-size: 1.15rem; }
+  .collage__marker {
+    position: static;
+    grid-column: 1 / -1;
+    margin: 0 0 0.8rem;
+    font-size: 1.6rem;
+    transform: rotate(-3deg);
+  }
+
   .timeline { padding-left: 2rem; }
   .timeline__item::before { left: -1.8rem; }
 }
