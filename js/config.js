@@ -81,7 +81,7 @@ window.SITE_CONFIG = {
       nota: "Hamburguesas y tardes que no queremos que acaben"
     },
     {
-      src: "images/galeria-2.jpg",
+      src: "images/atardecer.jpg",
       titulo: "Aquel atardecer",
       nota: "El cielo se puso de tu color favorito"
     },
