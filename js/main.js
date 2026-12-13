@@ -190,9 +190,14 @@
     var wall = $("[data-collage]");
     if (!wall || !Array.isArray(CFG.aniversarioFotos)) return;
 
+    var tilts = [-3, 2.5, -2, 2, -2.5, 3];
+
     CFG.aniversarioFotos.forEach(function (item, index) {
       var figure = document.createElement("figure");
       figure.className = "polaroid";
+      figure.style.setProperty("--tilt", tilts[index % tilts.length] + "deg");
+      if (index % 3 === 1) figure.classList.add("polaroid--offset");
+      if (index % 4 === 0) figure.classList.add("polaroid--tape");
 
       var frame = document.createElement("div");
       frame.className = "polaroid__photo";
@@ -202,6 +207,10 @@
       img.alt = item.nota || "Recuerdo " + (index + 1);
       img.loading = "lazy";
       img.decoding = "async";
+      img.addEventListener("load", function () {
+        var ratio = img.naturalWidth / img.naturalHeight;
+        frame.style.aspectRatio = Math.min(1.35, Math.max(0.75, ratio));
+      });
       img.addEventListener("error", function () {
         figure.classList.add("is-missing");
         img.remove();

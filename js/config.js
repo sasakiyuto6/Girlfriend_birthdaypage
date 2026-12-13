@@ -53,15 +53,24 @@ window.SITE_CONFIG = {
   ],
 
   /* Collage de fotos de la página "Aniversario".
-     Deja la foto en la carpeta images/aniversario/ con el mismo nombre (aniversario-1.jpg, etc.).
+     Deja la foto en la carpeta images/aniversario/ y pon aquí su ruta.
      Sale en el orden de esta lista; "nota" es el texto a mano bajo la foto (opcional). */
   aniversarioFotos: [
-    { src: "images/aniversario/aniversario-1.jpg", nota: "" },
-    { src: "images/aniversario/aniversario-2.jpg", nota: "" },
-    { src: "images/aniversario/aniversario-3.jpg", nota: "" },
-    { src: "images/aniversario/aniversario-4.jpg", nota: "" },
-    { src: "images/aniversario/aniversario-5.jpg", nota: "" },
-    { src: "images/aniversario/aniversario-6.jpg", nota: "" }
+    { src: "images/aniversario/00000PORTRAIT_00000_BURST20260615070423934.jpg", nota: "" },
+    { src: "images/aniversario/20260111_160611.jpg", nota: "" },
+    { src: "images/aniversario/20260118_104138.jpg", nota: "" },
+    { src: "images/aniversario/20260307_222441.jpg", nota: "" },
+    { src: "images/aniversario/20260415_114048.jpg", nota: "" },
+    { src: "images/aniversario/20260415_120006.jpg", nota: "" },
+    { src: "images/aniversario/20260415_120709.jpg", nota: "" },
+    { src: "images/aniversario/20260526_143338.jpg", nota: "" },
+    { src: "images/aniversario/20260621_174001.jpg", nota: "" },
+    { src: "images/aniversario/20261103_210416.jpg", nota: "" },
+    { src: "images/aniversario/IMG_20260616_163510.jpg", nota: "" },
+    { src: "images/aniversario/IMG_20260616_170217.jpg", nota: "" },
+    { src: "images/aniversario/IMG_20261126_170728.jpg", nota: "" },
+    { src: "images/aniversario/IMG_20261126_195117.jpg", nota: "" },
+    { src: "images/aniversario/IMG_20261126_195147.jpg", nota: "" }
   ],
 
   /* Regalos simbólicos de la página "Cumpleaños" */

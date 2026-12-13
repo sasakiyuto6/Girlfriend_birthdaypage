@@ -600,12 +600,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   padding: clamp(1.2rem, 3vw, 2rem) clamp(0.4rem, 2vw, 1.4rem) clamp(2.4rem, 5vw, 3.4rem);
 }
 
-.collage figure:nth-of-type(1) { --tilt: -3deg; }
-.collage figure:nth-of-type(2) { --tilt: 2.5deg; margin-top: 1.8rem; }
-.collage figure:nth-of-type(3) { --tilt: -2deg; margin-top: 0.6rem; }
-.collage figure:nth-of-type(4) { --tilt: 2deg; margin-top: -0.6rem; }
-.collage figure:nth-of-type(5) { --tilt: -2.5deg; margin-top: 1rem; }
-.collage figure:nth-of-type(6) { --tilt: 3deg; margin-top: -0.2rem; }
+.polaroid--offset { margin-top: 1.8rem; }
 
 .polaroid {
   position: relative;
@@ -668,9 +663,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 }
 
 /* Cinta adhesiva */
-.collage figure:nth-of-type(1)::before,
-.collage figure:nth-of-type(4)::before,
-.collage figure:nth-of-type(6)::before {
+.polaroid--tape::before {
   content: "";
   position: absolute;
   top: -0.8rem;
@@ -1433,13 +1426,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .countdown { gap: 0.5rem; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
-  .collage figure:nth-of-type(1),
-  .collage figure:nth-of-type(2),
-  .collage figure:nth-of-type(3),
-  .collage figure:nth-of-type(4),
-  .collage figure:nth-of-type(5),
-  .collage figure:nth-of-type(6) { margin-top: 0; }
-  .collage figure:nth-of-type(even) { margin-top: 1.6rem; }
+  .polaroid--offset { margin-top: 1.6rem; }
   .collage__note { width: min(13rem, 62%); font-size: 1.15rem; }
   .collage__marker {
     position: static;
