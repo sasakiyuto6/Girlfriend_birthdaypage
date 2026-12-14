@@ -1253,6 +1253,9 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   cursor: default;
 }
 
+/* Ya abierto no vuelve a reaccionar al ratón */
+.envelope[disabled] { pointer-events: none; }
+
 .envelope__body {
   position: absolute;
   inset: 0;
@@ -1344,7 +1347,10 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   transition: opacity 0.4s ease;
 }
 
-.envelope.is-open .envelope__hint { opacity: 0; }
+.envelope.is-open .envelope__hint {
+  opacity: 0;
+  animation: none;
+}
 
 @keyframes hint-pulse {
   0%, 100% { opacity: 0.55; }
@@ -1387,6 +1393,11 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   60% { opacity: 1; }
   to { opacity: 1; transform: none; }
 }
+
+/* Al abrirla recibe el foco para que se lea desde el principio; no es un
+   control, así que no lleva marco de foco. */
+.letter:focus,
+.letter:focus-visible { outline: none; }
 
 /* Cada línea aparece un poco después de la anterior */
 .letter.is-open #letter-body > p,

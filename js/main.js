@@ -584,7 +584,7 @@
     dialog.setAttribute("aria-label", "Visor de fotos");
     dialog.innerHTML =
       '<div class="lightbox__frame">' +
-        '<img class="lightbox__img" src="" alt="">' +
+        '<img class="lightbox__img" alt="">' +
         '<div class="lightbox__bar">' +
           '<p class="lightbox__caption"></p>' +
           '<div class="lightbox__controls">' +
@@ -815,12 +815,20 @@
       if (envelope.classList.contains("is-open")) return;
       envelope.classList.add("is-open");
       envelope.setAttribute("aria-expanded", "true");
+      envelope.setAttribute("aria-label", "Carta abierta");
+
+      /* El sobre ya no hace nada: se apaga y el foco pasa a la carta */
+      envelope.disabled = true;
+      envelope.setAttribute("aria-disabled", "true");
+
       var hint = $(".envelope__hint", envelope);
-      if (hint) hint.textContent = "Abriendo…";
+      if (hint) hint.textContent = "";
 
       window.setTimeout(function () {
         letter.classList.add("is-open");
         scrollToLetter(letter);
+        letter.setAttribute("tabindex", "-1");
+        letter.focus({ preventScroll: true });
       }, reduceMotion ? 0 : 640);
     });
   }
