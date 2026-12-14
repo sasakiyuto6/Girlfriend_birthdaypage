@@ -88,8 +88,13 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
-    items.forEach(function (item, index) {
-      item.style.setProperty("--delay", Math.min(index, 6) * 90 + "ms");
+    /* La espera cuenta dentro de cada grupo: dos tarjetas hermanas se
+       escalonan, pero una sección nueva vuelve a empezar desde cero. */
+    items.forEach(function (item) {
+      var group = item.parentNode ? $$("[data-reveal]", item.parentNode) : [];
+      var position = group.indexOf(item);
+      if (position < 0) position = 0;
+      item.style.setProperty("--delay", Math.min(position, 5) * 100 + "ms");
       observer.observe(item);
     });
   }
@@ -132,7 +137,15 @@
     }
 
     function write(key, value) {
-      if (cells[key]) cells[key].textContent = value;
+      var cell = cells[key];
+      if (!cell || cell.textContent === value) return;
+
+      cell.textContent = value;
+      if (reduceMotion) return;
+
+      cell.classList.remove("is-ticking");
+      void cell.offsetWidth; /* reinicia la animación aunque el valor cambie rápido */
+      cell.classList.add("is-ticking");
     }
 
     function tick() {
@@ -604,8 +617,11 @@
     var caption = $(".lightbox__caption", dialog);
 
     if (image) {
+      image.classList.remove("is-loaded");
+      image.onload = image.onerror = function () { image.classList.add("is-loaded"); };
       image.src = item.src;
       image.alt = item.titulo || "Recuerdo";
+      if (image.complete && image.naturalWidth) image.classList.add("is-loaded");
     }
     if (caption) {
       caption.textContent = (item.titulo || "Recuerdo") +
@@ -749,26 +765,51 @@
     });
   }
 
+  /* Sube la página hasta la carta. Se calcula a mano porque la carta
+     entra con una animación y el navegador mediría mal su posición. */
+  function scrollToLetter(letter) {
+    var top = 0;
+    var node = letter;
+    while (node) {
+      top += node.offsetTop;
+      node = node.offsetParent;
+    }
+
+    var header = $(".site-header");
+    var gap = (header ? header.offsetHeight : 0) + 24;
+
+    window.scrollTo({ top: Math.max(0, top - gap), behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
   /* ---------- Carta ---------- */
   function initLetter() {
     var envelope = $("[data-envelope]");
     var letter = $("#letter");
     if (!envelope || !letter) return;
 
+    var line = 0;
+
     var body = $("#letter-body");
     if (body && Array.isArray(CFG.carta)) {
       CFG.carta.forEach(function (paragraph) {
         var p = document.createElement("p");
         p.textContent = paragraph;
+        p.style.setProperty("--i", line++);
         body.appendChild(p);
       });
     }
 
     var signature = $("[data-letter-signature]");
-    if (signature) signature.textContent = CFG.firma || "Con amor.";
+    if (signature) {
+      signature.textContent = CFG.firma || "Con amor.";
+      signature.style.setProperty("--i", line++);
+    }
 
     var date = $("[data-letter-date]");
-    if (date && CFG.fechaCarta) date.textContent = CFG.fechaCarta;
+    if (date && CFG.fechaCarta) {
+      date.textContent = CFG.fechaCarta;
+      date.style.setProperty("--i", line++);
+    }
 
     envelope.addEventListener("click", function () {
       if (envelope.classList.contains("is-open")) return;
@@ -779,8 +820,8 @@
 
       window.setTimeout(function () {
         letter.classList.add("is-open");
-        letter.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      }, reduceMotion ? 0 : 550);
+        scrollToLetter(letter);
+      }, reduceMotion ? 0 : 640);
     });
   }
 

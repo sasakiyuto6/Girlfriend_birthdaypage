@@ -19,6 +19,9 @@
   --shadow: 0 30px 70px -36px rgba(111, 51, 60, 0.5);
   --shadow-soft: 0 18px 40px -30px rgba(111, 51, 60, 0.55);
 
+  /* Curva común para las entradas: arranca rápido y frena suave */
+  --ease-out: cubic-bezier(0.22, 0.9, 0.3, 1);
+
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --script: "Caveat", "Segoe Script", cursive;
@@ -866,6 +869,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 .candle {
   position: relative;
   width: 11px;
+  transition: transform 0.45s ease;
   height: 62px;
   border-radius: 5px 5px 3px 3px;
   background: repeating-linear-gradient(45deg, #f4c7cc 0 6px, #fff6f2 6px 12px);
@@ -938,6 +942,10 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   opacity: 1;
 }
 
+.birthday-message.is-visible p {
+  animation: letter-line 0.6s var(--ease-out) both 0.2s;
+}
+
 .birthday-message p {
   margin-top: 1.4rem;
   padding: 1.2rem 1.4rem;
@@ -1007,6 +1015,10 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 
 .gift.is-open .gift__reveal { grid-template-rows: 1fr; }
 
+.gift.is-open .gift__reveal > div > * {
+  animation: letter-line 0.55s var(--ease-out) both 0.12s;
+}
+
 .gift__reveal p {
   color: var(--muted);
   font-size: 0.95rem;
@@ -1054,8 +1066,9 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 }
 
 @keyframes confetti-fall {
-  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
-  100% { transform: translate3d(var(--drift, 20px), 105vh, 0) rotate(720deg); opacity: 0.9; }
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg) scale(1); opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 20px), 105vh, 0) rotate(720deg) scale(0.85); opacity: 0; }
 }
 
 /* ---------- 13. Galería ---------- */
@@ -1149,6 +1162,14 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   backdrop-filter: blur(7px);
 }
 
+.lightbox[open] { animation: lightbox-in 0.4s var(--ease-out) both; }
+.lightbox[open]::backdrop { animation: page-fade 0.3s ease both; }
+
+@keyframes lightbox-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
 .lightbox__frame {
   background: #2a1b1e;
   border-radius: 20px;
@@ -1162,7 +1183,11 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   object-fit: contain;
   margin-inline: auto;
   background: #241619;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
+
+.lightbox__img.is-loaded { opacity: 1; }
 
 .lightbox__bar {
   display: flex;
@@ -1222,6 +1247,12 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 
 .envelope:hover { transform: translateY(-4px); }
 
+/* Carta abierta: el sobre se hunde un poco para dejar sitio al papel */
+.envelope.is-open {
+  transform: translateY(6px) scale(0.94);
+  cursor: default;
+}
+
 .envelope__body {
   position: absolute;
   inset: 0;
@@ -1261,13 +1292,19 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   background: linear-gradient(175deg, #f9e9e4, #edc8c3);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
-  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Al girar 180° la solapa queda hacia arriba: se desvanece mientras
+     gira para no tapar el título de la página. */
+  transition: transform 0.9s cubic-bezier(0.34, 0.9, 0.28, 1), opacity 0.5s ease 0.2s;
   z-index: 3;
   border-radius: 12px 12px 0 0;
   box-shadow: 0 6px 18px -10px rgba(111, 51, 60, 0.6);
 }
 
-.envelope.is-open .envelope__flap { transform: rotateX(178deg); z-index: 1; }
+.envelope.is-open .envelope__flap {
+  transform: rotateX(176deg) translateY(-1px);
+  opacity: 0;
+  z-index: 1;
+}
 
 .envelope__seal {
   position: absolute;
@@ -1286,7 +1323,12 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.envelope.is-open .envelope__seal { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+/* El sello sale despedido hacia arriba al romperse */
+.envelope.is-open .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%, -150%) scale(0.55) rotate(-18deg);
+  transition: opacity 0.5s ease, transform 0.7s var(--ease-out);
+}
 
 .envelope__hint {
   position: absolute;
@@ -1299,7 +1341,10 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   color: var(--muted);
   white-space: nowrap;
   animation: hint-pulse 2.6s ease-in-out infinite;
+  transition: opacity 0.4s ease;
 }
+
+.envelope.is-open .envelope__hint { opacity: 0; }
 
 @keyframes hint-pulse {
   0%, 100% { opacity: 0.55; }
@@ -1326,12 +1371,33 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   font-size: 1.38rem;
   line-height: 1.75;
   color: #4a3733;
+  /* No deja que la cabecera fija tape el principio de la carta */
+  scroll-margin-top: calc(var(--header-h) + 1.4rem);
 }
 
-.letter.is-open { display: block; animation: letter-rise 0.9s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+/* El papel se despliega hacia arriba, como si saliera del sobre */
+.letter.is-open {
+  display: block;
+  transform-origin: top center;
+  animation: letter-unfold 0.95s var(--ease-out) both;
+}
 
-@keyframes letter-rise {
-  from { opacity: 0; transform: translateY(36px); }
+@keyframes letter-unfold {
+  from { opacity: 0; transform: perspective(1400px) translateY(30px) rotateX(-9deg) scale(0.99); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+/* Cada línea aparece un poco después de la anterior */
+.letter.is-open #letter-body > p,
+.letter.is-open .letter__signature,
+.letter.is-open .letter__date {
+  animation: letter-line 0.8s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.08s);
+}
+
+@keyframes letter-line {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -1441,11 +1507,66 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 [data-reveal] {
   opacity: 0;
   transform: translateY(26px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transition: opacity 0.75s ease, transform 0.9s var(--ease-out);
   transition-delay: var(--delay, 0ms);
 }
 
 [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+/* Entrada de la página: se repite al cambiar de página sin recargar */
+main { animation: page-fade 0.5s ease both; }
+
+@keyframes page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero__inner > *,
+.page-hero .container > * {
+  animation: rise-in 0.85s var(--ease-out) both;
+}
+
+.hero__inner > :nth-child(2),
+.page-hero .container > :nth-child(2) { animation-delay: 0.09s; }
+
+.hero__inner > :nth-child(3),
+.page-hero .container > :nth-child(3) { animation-delay: 0.18s; }
+
+.hero__inner > :nth-child(4) { animation-delay: 0.27s; }
+.hero__inner > :nth-child(5) { animation-delay: 0.36s; }
+.hero__inner > :nth-child(6) { animation-delay: 0.45s; }
+
+/* Las fotos de la galería entran una detrás de otra */
+.gallery-grid.is-visible .gallery-item {
+  animation: card-in 0.75s var(--ease-out) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.gallery-grid .gallery-item:nth-child(2) { animation-delay: 0.07s; }
+.gallery-grid .gallery-item:nth-child(3) { animation-delay: 0.14s; }
+.gallery-grid .gallery-item:nth-child(4) { animation-delay: 0.21s; }
+.gallery-grid .gallery-item:nth-child(5) { animation-delay: 0.28s; }
+.gallery-grid .gallery-item:nth-child(6) { animation-delay: 0.35s; }
+.gallery-grid .gallery-item:nth-child(7) { animation-delay: 0.42s; }
+.gallery-grid .gallery-item:nth-child(8) { animation-delay: 0.49s; }
+.gallery-grid .gallery-item:nth-child(n+9) { animation-delay: 0.56s; }
+
+/* El contador da un pequeño salto cuando cambia una cifra */
+.countdown__num.is-ticking { animation: num-tick 0.45s var(--ease-out); }
+
+@keyframes num-tick {
+  0% { opacity: 0.4; transform: translateY(-7px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
 
 /* ---------- 17. Responsive ---------- */
 @media (max-width: 900px) {
