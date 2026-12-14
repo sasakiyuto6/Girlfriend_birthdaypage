@@ -597,7 +597,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   align-items: start;
   max-width: 820px;
   margin: clamp(2rem, 5vw, 3rem) auto clamp(2.5rem, 6vw, 4rem);
-  padding: clamp(1.2rem, 3vw, 2rem) clamp(0.4rem, 2vw, 1.4rem) clamp(2.4rem, 5vw, 3.4rem);
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(0.4rem, 2vw, 1.4rem) clamp(6.5rem, 11vw, 8.5rem);
 }
 
 .polaroid--offset { margin-top: 1.8rem; }
@@ -1498,7 +1498,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .countdown__cell { min-width: 72px; padding: 0.85rem 0.6rem 0.7rem; }
   .countdown { gap: 0.5rem; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; padding-bottom: clamp(1rem, 3vw, 1.6rem); }
   .polaroid--offset { margin-top: 1.6rem; }
   .collage__note {
     position: static;

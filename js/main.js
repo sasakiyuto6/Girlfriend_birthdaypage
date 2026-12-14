@@ -258,6 +258,20 @@
       audio.addEventListener(name, paintMusic);
     });
 
+    /* Recuerda por dónde iba la canción: al recargar o abrir otra página
+       el audio se crea de nuevo y vuelve al principio. */
+    audio.addEventListener("loadedmetadata", function () {
+      var saved = 0;
+      try { saved = parseFloat(sessionStorage.getItem("cancion-segundo") || "0"); } catch (e) { saved = 0; }
+      if (saved > 0 && isFinite(audio.duration) && saved < audio.duration - 1) {
+        try { audio.currentTime = saved; } catch (e) {}
+      }
+    });
+
+    audio.addEventListener("timeupdate", function () {
+      try { sessionStorage.setItem("cancion-segundo", String(audio.currentTime)); } catch (e) {}
+    });
+
     player.audio = audio;
     return audio;
   }
@@ -545,36 +559,83 @@
     initLightbox(items);
   }
 
-  function initLightbox(items) {
+  /* El visor vive fuera de <main>: si la página se cargó por navegación
+     interna hay que crearlo, o el diálogo no existe. */
+  function ensureLightbox() {
     var dialog = $("#lightbox");
-    if (!dialog || typeof dialog.showModal !== "function") return;
+    if (dialog) return dialog;
 
+    dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.id = "lightbox";
+    dialog.setAttribute("aria-label", "Visor de fotos");
+    dialog.innerHTML =
+      '<div class="lightbox__frame">' +
+        '<img class="lightbox__img" src="" alt="">' +
+        '<div class="lightbox__bar">' +
+          '<p class="lightbox__caption"></p>' +
+          '<div class="lightbox__controls">' +
+            '<button class="icon-btn" type="button" data-lightbox-prev aria-label="Foto anterior">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
+            '</button>' +
+            '<button class="icon-btn" type="button" data-lightbox-next aria-label="Foto siguiente">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' +
+            '</button>' +
+            '<button class="icon-btn" type="button" data-lightbox-close aria-label="Cerrar visor">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(dialog);
+    return dialog;
+  }
+
+  var lightboxItems = [];
+  var lightboxIndex = 0;
+
+  function paintLightbox(dialog, index) {
+    if (!dialog || !lightboxItems.length) return;
+
+    lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+    var item = lightboxItems[lightboxIndex];
     var image = $(".lightbox__img", dialog);
     var caption = $(".lightbox__caption", dialog);
-    var current = 0;
 
-    function render(index) {
-      current = (index + items.length) % items.length;
-      var item = items[current];
+    if (image) {
       image.src = item.src;
       image.alt = item.titulo || "Recuerdo";
+    }
+    if (caption) {
       caption.textContent = (item.titulo || "Recuerdo") +
         (item.nota ? " · " + item.nota : "") +
-        "  (" + (current + 1) + "/" + items.length + ")";
+        "  (" + (lightboxIndex + 1) + "/" + lightboxItems.length + ")";
     }
+  }
+
+  function initLightbox(items) {
+    var dialog = ensureLightbox();
+    if (!dialog || typeof dialog.showModal !== "function") return;
+
+    lightboxItems = items;
 
     window.openLightbox = function (index) {
-      render(index);
+      paintLightbox(dialog, index);
       dialog.showModal();
     };
 
-    $("[data-lightbox-prev]", dialog).addEventListener("click", function () { render(current - 1); });
-    $("[data-lightbox-next]", dialog).addEventListener("click", function () { render(current + 1); });
+    /* Los botones se enlazan una sola vez, aunque se vuelva a la galería */
+    if (dialog.dataset.ready === "1") return;
+    dialog.dataset.ready = "1";
+
+    $("[data-lightbox-prev]", dialog).addEventListener("click", function () { paintLightbox(dialog, lightboxIndex - 1); });
+    $("[data-lightbox-next]", dialog).addEventListener("click", function () { paintLightbox(dialog, lightboxIndex + 1); });
     $("[data-lightbox-close]", dialog).addEventListener("click", function () { dialog.close(); });
 
     dialog.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") render(current - 1);
-      if (event.key === "ArrowRight") render(current + 1);
+      if (event.key === "ArrowLeft") paintLightbox(dialog, lightboxIndex - 1);
+      if (event.key === "ArrowRight") paintLightbox(dialog, lightboxIndex + 1);
     });
 
     dialog.addEventListener("click", function (event) {
@@ -585,8 +646,15 @@
   /* ---------- Cumpleaños: velas y confeti ---------- */
   function burstConfetti(total) {
     if (reduceMotion) return;
+
+    /* La capa vive fuera de <main>: se crea si la página llegó por navegación interna. */
     var layer = $(".confetti-layer");
-    if (!layer) return;
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.className = "confetti-layer";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+    }
 
     var colors = ["#c97b84", "#e8b4b8", "#d9b26f", "#6f333c", "#f6e7d8", "#f3d9d5"];
 
