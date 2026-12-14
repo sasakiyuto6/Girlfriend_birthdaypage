@@ -95,7 +95,14 @@
   }
 
   /* ---------- Contador al 15 de diciembre ---------- */
+  var countdownTimer = null;
+
   function initCountdown() {
+    if (countdownTimer) {
+      window.clearInterval(countdownTimer);
+      countdownTimer = null;
+    }
+
     var root = $("[data-countdown]");
     if (!root) return;
 
@@ -155,7 +162,7 @@
     }
 
     tick();
-    window.setInterval(tick, 1000);
+    countdownTimer = window.setInterval(tick, 1000);
   }
 
   /* ---------- Estadísticas del aniversario ---------- */
@@ -185,6 +192,20 @@
     });
   }
 
+  /* ---------- Zona de botones de la cabecera ---------- */
+  function headerTools(header) {
+    var tools = $(".header-tools", header);
+    if (tools) return tools;
+
+    tools = document.createElement("div");
+    tools.className = "header-tools";
+
+    var brand = $(".brand", header);
+    if (brand && brand.parentNode === header) header.insertBefore(tools, brand.nextSibling);
+    else header.appendChild(tools);
+    return tools;
+  }
+
   /* ---------- Modo oscuro / claro ---------- */
   function initTheme() {
     var root = document.documentElement;
@@ -198,9 +219,7 @@
       '<svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a7.6 7.6 0 1 0 10.2 10.2z"/></svg>' +
       '<svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>';
 
-    var brand = $(".brand", header);
-    if (brand && brand.nextSibling) header.insertBefore(button, brand.nextSibling);
-    else header.insertBefore(button, header.firstChild);
+    headerTools(header).appendChild(button);
 
     function paint() {
       var dark = root.getAttribute("data-theme") === "dark";
@@ -219,44 +238,184 @@
     paint();
   }
 
-  /* ---------- Música de la portada ---------- */
-  function initMusic() {
-    var root = $("[data-music]");
-    var toggle = $("[data-music-toggle]", root || document);
-    if (!root || !toggle || !CFG.cancion) return;
+  /* ---------- Música (un solo reproductor para toda la web) ----------
+     El audio vive en el <body>, fuera de <main>, así que no se destruye
+     cuando cambiamos de página. Por eso la canción sigue sonando. */
+  var player = { audio: null, controls: [] };
 
-    var label = $("[data-music-label]", root);
+  function ensureAudio() {
+    if (player.audio) return player.audio;
+
     var audio = document.createElement("audio");
     audio.src = encodeURI(CFG.cancion);
     audio.loop = true;
     audio.preload = "metadata";
-    root.appendChild(audio);
+    audio.className = "site-audio";
+    audio.setAttribute("aria-hidden", "true");
+    document.body.appendChild(audio);
 
-    /* Si el archivo no existe, el botón no se muestra */
-    audio.addEventListener("error", function () {
-      root.hidden = true;
-    });
-    audio.addEventListener("loadedmetadata", function () {
-      root.hidden = false;
+    ["play", "pause", "error", "loadedmetadata"].forEach(function (name) {
+      audio.addEventListener(name, paintMusic);
     });
 
-    function paint(playing) {
-      root.classList.toggle("is-playing", playing);
-      toggle.setAttribute("aria-pressed", String(playing));
-      toggle.setAttribute("aria-label", playing ? "Pausar la canción" : "Poner la canción");
-      if (label) label.textContent = playing ? "Pausar la canción" : "Pon nuestra canción";
+    player.audio = audio;
+    return audio;
+  }
+
+  function paintMusic() {
+    var audio = player.audio;
+    var failed = !audio || !!audio.error;
+    var playing = !failed && !audio.paused;
+
+    player.controls.forEach(function (paint) {
+      paint(playing, failed);
+    });
+  }
+
+  function toggleMusic() {
+    var audio = ensureAudio();
+
+    if (audio.paused) {
+      var attempt = audio.play();
+      if (attempt && attempt.catch) attempt.catch(function () { paintMusic(); });
+    } else {
+      audio.pause();
     }
 
-    audio.addEventListener("play", function () { paint(true); });
-    audio.addEventListener("pause", function () { paint(false); });
+    paintMusic();
+  }
 
-    toggle.addEventListener("click", function () {
-      if (audio.paused) {
-        var attempt = audio.play();
-        if (attempt && attempt.catch) attempt.catch(function () { paint(false); });
-      } else {
-        audio.pause();
+  function initMusic() {
+    player.controls = [];
+    if (!CFG.cancion) return;
+
+    ensureAudio();
+
+    /* Botón pequeño en la cabecera: vale en todas las páginas */
+    var header = $(".site-header__inner");
+    if (header) {
+      var headerBtn = $(".music-toggle", header);
+      if (!headerBtn) {
+        headerBtn = document.createElement("button");
+        headerBtn.type = "button";
+        headerBtn.className = "theme-toggle music-toggle";
+        headerBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>';
+        headerTools(header).appendChild(headerBtn);
       }
+
+      if (!headerBtn.dataset.ready) {
+        headerBtn.dataset.ready = "1";
+        headerBtn.addEventListener("click", toggleMusic);
+      }
+
+      player.controls.push(function (playing, failed) {
+        headerBtn.hidden = failed;
+        headerBtn.classList.toggle("is-playing", playing);
+        headerBtn.setAttribute("aria-pressed", String(playing));
+        headerBtn.setAttribute("aria-label", playing ? "Pausar la canción" : "Poner la canción");
+        headerBtn.setAttribute("title", playing ? "Pausar la canción" : "Poner la canción");
+      });
+    }
+
+    /* Botón grande de la portada */
+    var root = $("[data-music]");
+    var toggle = root ? $("[data-music-toggle]", root) : null;
+    var label = root ? $("[data-music-label]", root) : null;
+
+    if (root && toggle) {
+      if (!toggle.dataset.ready) {
+        toggle.dataset.ready = "1";
+        toggle.addEventListener("click", toggleMusic);
+      }
+
+      player.controls.push(function (playing, failed) {
+        root.hidden = failed;
+        root.classList.toggle("is-playing", playing);
+        toggle.setAttribute("aria-pressed", String(playing));
+        toggle.setAttribute("aria-label", playing ? "Pausar la canción" : "Poner la canción");
+        if (label) label.textContent = playing ? "Pausar la canción" : "Pon nuestra canción";
+      });
+    }
+
+    paintMusic();
+  }
+
+  /* ---------- Cambio de página sin recargar (la música sigue) ---------- */
+  function navigate(url, push) {
+    return fetch(url.href, { credentials: "same-origin" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.text();
+      })
+      .then(function (html) {
+        var fresh = new DOMParser().parseFromString(html, "text/html");
+        var nextMain = fresh.querySelector("main");
+        var currentMain = document.querySelector("main");
+        if (!nextMain || !currentMain) throw new Error("Sin <main>");
+
+        currentMain.replaceWith(document.importNode(nextMain, true));
+        document.title = fresh.title;
+
+        var description = $('meta[name="description"]');
+        var freshDescription = fresh.querySelector('meta[name="description"]');
+        if (description && freshDescription) description.setAttribute("content", freshDescription.getAttribute("content"));
+
+        closeNav(url.pathname);
+        if (push) history.pushState({ pagina: url.pathname }, "", url.href);
+        window.scrollTo(0, 0);
+        startPage();
+        paintMusic();
+      });
+  }
+
+  function closeNav(pathname) {
+    var nav = $("#primary-nav");
+    var toggle = $(".nav-toggle");
+
+    document.body.classList.remove("nav-open");
+    if (nav) {
+      nav.classList.remove("is-open");
+      $$("a", nav).forEach(function (link) {
+        var target = new URL(link.href, location.href);
+        if (target.pathname === pathname) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  }
+
+  function initRouter() {
+    document.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      var link = event.target.closest ? event.target.closest("a") : null;
+      if (!link) return;
+      if (link.target && link.target !== "_self") return;
+      if (link.hasAttribute("download")) return;
+
+      var url = new URL(link.href, location.href);
+      if (url.origin !== location.origin) return;
+      if (!/\.html$/i.test(url.pathname) && !/\/$/.test(url.pathname)) return;
+
+      if (url.pathname === location.pathname && url.search === location.search) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        closeNav(url.pathname);
+        return;
+      }
+
+      event.preventDefault();
+      navigate(url, true).catch(function () {
+        location.href = url.href;
+      });
+    });
+
+    window.addEventListener("popstate", function () {
+      navigate(new URL(location.href), false).catch(function () {
+        location.reload();
+      });
     });
   }
 
@@ -557,12 +716,10 @@
     });
   }
 
-  /* ---------- Arranque ---------- */
-  document.addEventListener("DOMContentLoaded", function () {
+  /* ---------- Contenido de la página ----------
+     Se repite cada vez que se cambia de página sin recargar. */
+  function startPage() {
     initNames();
-    initNav();
-    initTheme();
-    initPetals();
     initCountdown();
     initMusic();
     initAnniversaryStats();
@@ -574,5 +731,14 @@
     initLetter();
     /* Va al final: así también anima lo que crean las funciones anteriores */
     initReveal();
+  }
+
+  /* ---------- Arranque ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    initNav();
+    initTheme();
+    initPetals();
+    initRouter();
+    startPage();
   });
 })();
