@@ -9,6 +9,17 @@
   var CFG = window.SITE_CONFIG || {};
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Marca para saber si ya abrió la carta alguna vez */
+  var CARTA_VISTA = "carta-abierta";
+
+  function cartaYaAbierta() {
+    try { return localStorage.getItem(CARTA_VISTA) === "1"; } catch (e) { return false; }
+  }
+
+  function recordarCarta() {
+    try { localStorage.setItem(CARTA_VISTA, "1"); } catch (e) {}
+  }
+
   function $(selector, context) {
     return (context || document).querySelector(selector);
   }
@@ -657,6 +668,28 @@
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) dialog.close();
     });
+
+    /* En el móvil se pasa de foto deslizando el dedo */
+    var inicioToque = null;
+
+    dialog.addEventListener("touchstart", function (event) {
+      if (event.touches.length !== 1) { inicioToque = null; return; }
+      inicioToque = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }, { passive: true });
+
+    dialog.addEventListener("touchend", function (event) {
+      if (!inicioToque || !event.changedTouches.length) return;
+
+      var toque = event.changedTouches[0];
+      var dx = toque.clientX - inicioToque.x;
+      var dy = toque.clientY - inicioToque.y;
+      inicioToque = null;
+
+      /* Solo cuenta si el gesto es sobre todo horizontal */
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+      paintLightbox(dialog, lightboxIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   /* ---------- Cumpleaños: velas y confeti ---------- */
@@ -811,8 +844,12 @@
       date.style.setProperty("--i", line++);
     }
 
+    var hintInicial = $(".envelope__hint", envelope);
+    if (hintInicial && cartaYaAbierta()) hintInicial.textContent = "Ábrela otra vez";
+
     envelope.addEventListener("click", function () {
       if (envelope.classList.contains("is-open")) return;
+      recordarCarta();
       envelope.classList.add("is-open");
       envelope.setAttribute("aria-expanded", "true");
       envelope.setAttribute("aria-label", "Carta abierta");
@@ -833,10 +870,18 @@
     });
   }
 
+  /* ---------- Saludo para la segunda visita ---------- */
+  function initWelcome() {
+    var welcome = $("[data-welcome]");
+    if (!welcome) return;
+    welcome.hidden = !cartaYaAbierta();
+  }
+
   /* ---------- Contenido de la página ----------
      Se repite cada vez que se cambia de página sin recargar. */
   function startPage() {
     initNames();
+    initWelcome();
     initCountdown();
     initMusic();
     initAnniversaryStats();

@@ -396,6 +396,15 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   font-size: clamp(1rem, 1.6vw, 1.13rem);
 }
 
+/* Solo aparece cuando ya abrió la carta una vez */
+.hero__welcome {
+  margin: -0.9rem 0 1.7rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  color: var(--rose-deep);
+}
+
+.hero__welcome[hidden] { display: none; }
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1551,6 +1560,8 @@ main { animation: page-fade 0.5s ease both; }
 .hero__inner > :nth-child(4) { animation-delay: 0.27s; }
 .hero__inner > :nth-child(5) { animation-delay: 0.36s; }
 .hero__inner > :nth-child(6) { animation-delay: 0.45s; }
+.hero__inner > :nth-child(7) { animation-delay: 0.54s; }
+.hero__inner > :nth-child(8) { animation-delay: 0.63s; }
 
 /* Las fotos de la galería entran una detrás de otra */
 .gallery-grid.is-visible .gallery-item {
